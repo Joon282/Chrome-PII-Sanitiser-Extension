@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Sanitizer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+  <header>
+    <h1>AI Sanitizer</h1>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" data-mode="direct">Direct</button>
+    <button class="tab" data-mode="manual">Manual</button>
+  </div>
+
+  <div id="status" class="status">Ready to sanitize</div>
+
+  <div id="mode-direct">
+    <div id="preview-box" style="display:none;">
+      <label>Detected Prompt</label>
+      <pre id="preview"></pre>
+    </div>
+    <button id="sanitize-direct">Sanitize &amp; Replace</button>
+  </div>
+
+  <div id="mode-manual" style="display:none;">
+    <label for="input">Your Prompt</label>
+    <textarea id="input" placeholder="Paste your prompt here…"></textarea>
+    <button id="sanitize-manual">Sanitize</button>
+  </div>
+  <div id="review-panel" style="display:none;">
+    <label>Review Uncertain Items</label>
+    <div id="review-list"></div>
+    <button id="confirm-sanitize">Confirm &amp; Apply</button>
+  </div>
+
+  <div id="result-box" style="display:none;">
+    <label>Sanitized Output</label>
+    <pre id="output"></pre>
+    <button class="copy-btn" id="copy">Copy</button>
+  </div>
+
+  <script src="sanitize.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
